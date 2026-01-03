@@ -1,0 +1,50 @@
+/* Modern UI/UX styles */
+:root {
+  --bg: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --brand: #0ea5e9;
+  --brand-dark: #0284c7;
+  --card-bg: #ffffff;
+  --shadow: 0 1px 2px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+#root { max-width: 1280px; margin: 0 auto; padding: 24px; text-align: left; }
+
+.app { max-width: 1200px; margin: 0 auto; padding: 16px; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+.brand { font-weight: 700; font-size: 22px; letter-spacing: 0.2px; }
+.nav { display: flex; gap: 8px; }
+.nav a { color: var(--text); padding: 8px 10px; border-radius: 6px; }
+.nav a:hover { background: #f3f4f6; }
+.nav-toggle { display: none; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 8px 10px; }
+@media (max-width: 768px) {
+  .nav-toggle { display: inline-block; }
+  .nav { position: absolute; top: 56px; right: 16px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; box-shadow: var(--shadow); display: none; flex-direction: column; }
+  .nav.open { display: flex; }
+}
+.main { margin-top: 12px; }
+.footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); }
+
+.grid { list-style: none; display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; padding: 0; }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: var(--card-bg); box-shadow: var(--shadow); text-align: left; }
+.card h2 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0 0 10px; color: var(--muted); }
+.card a { display: inline-block; color: #fff; background: var(--brand); padding: 8px 12px; border-radius: 8px; font-weight: 600; }
+.card a:hover { background: var(--brand-dark); }
+
+.page .form { display: grid; gap: 12px; max-width: 560px; }
+.page label { display: grid; gap: 6px; color: var(--text); font-weight: 600; }
+.page input { padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; }
+.page input:focus { outline: 3px solid rgba(14,165,233,0.25); border-color: var(--brand); }
+.result { margin-top: 16px; }
+.hero-img { width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow); margin: 12px 0 16px; }
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+.table th { background: #f9fafb; }
